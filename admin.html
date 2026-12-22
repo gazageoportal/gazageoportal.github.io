@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة الطبقات | Gaza GeoPortal</title>
+<link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+<header><img src="logo.png" alt=""><div class="brand"><h1 data-t="admin">إدارة الطبقات</h1></div><button id="langBtn" class="btn ghost"></button><button id="themeBtn" class="btn ghost">◐</button><a class="btn ghost" href="index.html" data-t="back">العودة إلى الخريطة</a></header>
+<div class="page">
+<form id="login">
+  <h2 class="i-lock" data-t="login">تسجيل الدخول</h2>
+  <p class="meta" data-t="who">للمشرف فقط. الزوار يعرضون وينزّلون من الخريطة دون حساب.</p>
+  <label><span data-t="repo">المستودع (اسم المستخدم/اسم المستودع)</span><input name="repo" dir="ltr" required></label>
+  <label><span data-t="token">مفتاح GitHub</span><input name="token" type="password" dir="ltr" autocomplete="off" required></label>
+  <div class="row"><button class="btn" data-t="login">تسجيل الدخول</button></div>
+</form>
+<form id="f" hidden>
+  <label><span data-t="title">اسم الطبقة</span><input name="title" required></label>
+  <label><span data-t="category">التصنيف</span><input name="category" placeholder="الصحة، التعليم…" required></label>
+  <label><span data-t="province">المحافظة</span><select name="province"><option value="all" data-t="all">كل القطاع</option><option value="NGZ" data-t="NGZ">شمال غزة</option><option value="GZA" data-t="GZA">غزة</option><option value="DYB" data-t="DYB">دير البلح</option><option value="KYN" data-t="KYN">خانيونس</option><option value="RFH" data-t="RFH">رفح</option></select></label>
+  <label><span data-t="source">المصدر</span><input name="source" required></label>
+  <label><span data-t="file">أي ملف GIS أقل من 20 ميجابايت</span><input name="file" type="file" required></label>
+  <label><input type="checkbox" required style="width:auto"> <span data-t="safe">راجعت البيانات: لا تحتوي أسماء أشخاص أو مواقع قد تعرّض أحداً للخطر</span></label>
+  <div class="row"><button class="btn" data-t="publish">نشر الطبقة</button><button type="button" id="show" class="btn line" data-t="show">عرض الطبقات المنشورة</button><button type="button" id="logout" class="btn line" data-t="logout">خروج</button></div>
+</form>
+<p id="status" role="status" style="text-align:center"></p>
+<div id="layers" hidden></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/shpjs@4.0.4/dist/shp.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tmcw/togeojson@5.8.1/dist/togeojson.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="convert.js?v=7"></script>
+<script src="common.js?v=7"></script>
+<script src="admin.js?v=7"></script>
+</body>
+</html>
