@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaza GeoPortal | منصة غزة الجغرافية المفتوحة</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="">
+  <div class="brand"><h1><img class="wordmark" src="wordmark.png?v=11" alt="Gaza GeoPortal"></h1><span>منصة غزة الجغرافية المفتوحة</span></div>
+  <a class="btn wa i-up" href="https://wa.me/972567892951?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9%20%D8%B7%D8%A8%D9%82%D8%A9" target="_blank" rel="noopener" data-t="contribute">شارك بطبقة</a>
+  <a class="btn ghost i-help" href="https://wa.me/972567892951" target="_blank" rel="noopener" data-t="support">الدعم الفني</a>
+  <button id="langBtn" class="btn ghost"></button><button id="themeBtn" class="btn ghost" aria-label="الوضع الليلي / Dark mode">◐</button>
+  <button id="aiBtn" class="btn ghost i-chat" data-t="ai">المساعد الذكي</button>
+  <a class="btn i-lock" href="admin.html" data-t="manage">إدارة الطبقات</a>
+</header>
+<main>
+  <aside>
+    <input id="q" data-t="search" type="search" placeholder="ابحث: مستشفيات، مدارس، رفح…" aria-label="بحث في الطبقات">
+    <div id="provinces" class="chips" role="group" aria-label="المحافظة"></div>
+    <p id="count" aria-live="polite"></p>
+    <div id="list"></div>
+  </aside>
+  <section id="mapWrap"><div id="printHead"><h2 id="printTitle"></h2><small id="printNote"></small></div><div id="north">▲<b>N</b></div><div id="map"></div><div id="divider" hidden></div><div id="cmp" hidden><label><span data-t="before">قبل</span><select id="dateA"></select></label><input id="swipe" type="range" min="0" max="100" value="50" dir="ltr" aria-label="Swipe"><label><span data-t="after">بعد</span><select id="dateB"></select></label><small data-t="cmpNote">التاريخ هو تاريخ إصدار الأرشيف، لا تاريخ التقاط الصورة</small></div><div id="tools"><button id="full" class="i-full" title="ملء الشاشة / Fullscreen" aria-label="ملء الشاشة / Fullscreen"></button><button id="sat" class="i-sat" title="صور فضائية / Satellite" aria-label="صور فضائية / Satellite"></button><button id="home" class="i-home" title="كل القطاع / Reset" aria-label="كل القطاع / Reset"></button><button id="locate" class="i-pin" title="موقعي / My location" aria-label="موقعي / My location"></button><button id="measure" class="i-ruler" title="قياس / Measure" aria-label="قياس / Measure"></button><button id="area" class="i-area" title="تحديد منطقة / Select area" aria-label="تحديد منطقة / Select area" aria-pressed="false"></button><button id="compare" class="i-cmp" title="مقارنة قبل/بعد / Compare" aria-label="مقارنة قبل/بعد / Compare" aria-pressed="false"></button><button id="print" class="i-print" title="طباعة PDF / Print" aria-label="طباعة PDF / Print"></button><button id="share" class="i-share" title="مشاركة / Share" aria-label="مشاركة / Share"></button></div><div id="coords" dir="ltr"></div></section>
+</main>
+
+
+<div id="ai" hidden>
+  <div class="ai-head">المساعد الجغرافي<button id="aiClose" aria-label="إغلاق">×</button></div>
+  <div id="msgs" aria-live="polite"><p>اسألني مثلاً: المستشفيات في خانيونس</p></div>
+  <form id="aiForm"><input id="aiInput" data-t="ask" placeholder="اكتب طلبك" required><button class="btn" data-t="send">إرسال</button></form>
+</div>
+<div id="tip" role="status" hidden><p id="tipText"></p><button id="tipClose" aria-label="إيقاف الرسائل / Stop messages">×</button></div>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6.5.0/turf.min.js"></script>
+<script src="export.js?v=11"></script>
+<script src="common.js?v=11"></script>
+<script src="app.js?v=11"></script>
+<script src="compare.js?v=11"></script>
+<script src="extras.js?v=11"></script>
+</body>
+</html>
