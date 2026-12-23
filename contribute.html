@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شارك بطبقة | Gaza GeoPortal</title>
+<link rel="stylesheet" href="styles.css?v=12">
+</head>
+<body>
+<header><img src="logo.png" alt=""><h1 class="brand">شارك بطبقة</h1><a class="btn ghost" href="index.html">العودة إلى الخريطة</a></header>
+<div class="page">
+<form id="f">
+  <label>اسمك<input name="name" required maxlength="100"></label>
+  <label>هاتف أو بريد للتواصل<input name="contact" required maxlength="150"></label>
+  <label>اسم الطبقة<input name="title" required maxlength="150"></label>
+  <label>المحافظة<select name="province"><option value="all">كل القطاع</option><option value="NGZ">شمال غزة</option><option value="GZA">غزة</option><option value="DYB">دير البلح</option><option value="KYN">خانيونس</option><option value="RFH">رفح</option></select></label>
+  <label>مصدر البيانات وتاريخها<input name="source" required maxlength="300"></label>
+  <label>ملاحظات أو الرخصة<input name="notes" maxlength="1000"></label>
+  <label>الملف (ZIP أو GeoJSON أو KML أو GPKG أو CSV، أقل من 20 ميجابايت)<input name="file" type="file" accept=".zip,.geojson,.json,.kml,.kmz,.gpkg,.csv,.gpx" required></label>
+  <label><input type="checkbox" required style="width:auto"> لي حق مشاركة البيانات، ولا تحتوي أسماء أشخاص أو مواقع حساسة، وأوافق على حفظ بيانات التواصل لمراجعة الطلب</label>
+  <div class="row"><button class="btn">إرسال</button></div>
+  <p id="status" role="status"></p>
+</form>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ضع هنا بيانات مشروعك من Supabase (المفتاح العام فقط، وليس service_role أبداً)
+const SUPABASE_URL = "https://hycwsqpwxfotkrspqurt.supabase.co";
+const SUPABASE_KEY = "sb_publishable_mCrO9gjmfGq8i2nzElEUrQ_aGHov_aV";
+
+const form = document.getElementById("f"), status = document.getElementById("status");
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}
+
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  if (SUPABASE_URL.includes("YOUR-PROJECT")) return (status.textContent = "النموذج غير مربوط بقاعدة البيانات بعد.");
+  const button = e.submitter, data = new FormData(form), file = data.get("file");
+  if (file.size > 20 * 1024 * 1024) return (status.textContent = "الملف أكبر من 20 ميجابايت.");
+  button.disabled = true;
+  status.textContent = "جارٍ الإرسال…";
+  try {
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const ext = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "");
+    const path = `${crypto.randomUUID()}.${ext}`;
+    const up = await db.storage.from("submissions").upload(path, file);
+    if (up.error) throw up.error;
+    const row = Object.fromEntries(["name", "contact", "title", "province", "source", "notes"].map((k) => [k, data.get(k).trim()]));
+    const { error } = await db.from("submissions").insert({ ...row, file_path: path });
+    if (error) throw error;
+    form.reset();
+    status.textContent = "شكراً لمشاركتك! سنراجع الطبقة ونتواصل معك.";
+  } catch (err) {
+    console.error(err);
+    status.textContent = "تعذّر الإرسال. تحقق من الإنترنت وحاول مرة أخرى.";
+  }
+  button.disabled = false;
+};
+</script>
+</body>
+</html>
