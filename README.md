@@ -2,8 +2,7 @@
 
 منصة مفتوحة لاستعراض البيانات المكانية لقطاع غزة وتنزيلها.
 
-**رابط المنصة:** https://faburoomea-ux.github.io/gaza-geoportal/
-
+**رابط المنصة:*https://gazageoportal.github.io
 ## الميزات
 - طبقات مرتبة حسب المحافظة
 - تنزيل بصيغ Shapefile وGeoJSON وKML وCSV
