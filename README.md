@@ -19,4 +19,4 @@
 ---
 **English:** An open platform to view and download geospatial data for the Gaza Strip.
 
-**المطور:** فادي أبو رميا، مهندس نظم معلومات جغرافية
+**المطور:** فادي أبورومية ، مهندس نظم معلومات جغرافية
